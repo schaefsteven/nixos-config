@@ -27,6 +27,7 @@
       home.packages = with pkgs; [
         neovim # I think I did this here so it would be available as sudo
         brightnessctl # screen backlight brightness control
+        space-cadet-pinball
       ];
     }
   ];
