@@ -12,42 +12,6 @@ set $button-act     #9E8C81
 
 set $urgent         #FF0000
 
-bar {
-  output primary
-  status_command i3blocks -c ~/.nix/configs/i3/status-primary
-  mode hide
-  padding 2px 10px 2px 2px
-  colors {
-    #                  border           background       text
-    focused_workspace  $light-orange    $light-orange    $dark-text
-    active_workspace   $button-act      $button-act      $dark-text
-    inactive_workspace $button          $button          $light-text
-    urgent_workspace   $urgent          $button          $light-text
-    statusline         $light-text
-    background         #181818
-  }
-  separator_symbol "  "
-  tray_output primary
-  tray_padding 6px
-}
-
-bar {
-  output nonprimary
-  status_command i3blocks -c ~/.nix/configs/i3/status-nonprimary
-  mode hide
-  tray_output none
-  padding 2px 10px 2px 2px
-  colors {
-    #                  border           background       text
-    focused_workspace  $light-orange    $light-orange    $dark-text
-    active_workspace   $button-act      $button-act      $dark-text
-    inactive_workspace $button          $button          $light-text
-    urgent_workspace   $urgent          $button          $light-text
-    statusline         $light-text
-    background         #181818
-  }
-}
-
 # Colors
 # class                 border          backgr.         text        indicator       child_border
 client.focused          $dark-orange    $light-orange   $dark-text  $dark-orange    $dark-orange
@@ -71,3 +35,10 @@ for_window [class="zoom" title="zoom"] floating enable
 
 # keyboard layout window rules
 for_window [title="ss-keymap-overlay"] floating enable
+
+bar {
+  swaybar_command waybar
+  position bottom
+  mode hide
+  modifier Mod4
+}

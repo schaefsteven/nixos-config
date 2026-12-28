@@ -17,8 +17,51 @@
       ../../modules/sops.nix
       ../../modules/stylix.nix
       #../../modules/teamviewer.nix
-      ./i3.nix
+      #./i3.nix
+      ./sway.nix
     ];
+
+  programs.sway = {
+    enable = true;
+  };
+
+  environment.systemPackages = [ pkgs.keyd ];
+
+  services.keyd = {
+    enable = true;
+    keyboards.framework = {
+      # Internal "AT Translated Set 2 keyboard" only
+      ids = [ "0001:0001" ];
+      settings = {
+        main = {
+          # ctrl:nocaps
+          capslock = "layer(control)";
+
+          # altwin:swap_alt_win
+          leftalt = "leftmeta";
+          leftmeta = "leftalt";
+
+          leftshift = "layer(shift)";
+          rightshift = "layer(shift)";
+        };
+
+        # shift:both_capslock
+        shift = {
+          leftshift = "capslock";
+          rightshift = "capslock";
+        };
+      };
+    };
+  };
+
+  # Treat keyd's virtual keyboard as internal, so that
+  # disable-while-typing keeps working on the touchpad
+  environment.etc."libinput/local-overrides.quirks".text = ''
+    [keyd virtual keyboard]
+    MatchUdevType=keyboard
+    MatchName=keyd virtual keyboard
+    AttrKeyboardIntegration=internal
+  '';
 
   # host-specific services
   services.cloudflare-warp.enable = true;
