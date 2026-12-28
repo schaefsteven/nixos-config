@@ -5,11 +5,8 @@
 
   system.stateVersion = "23.11"; # Should not change after install
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nixpkgs.config.allowUnfree = true;
-
   imports =
-    [ ./hardware-configuration.nix
+    [ 
       inputs.home-manager.nixosModules.default
       inputs.sops-nix.nixosModules.sops
       ../../modules/nas-mounts.nix
@@ -21,7 +18,10 @@
       ../../modules/obs.nix
       ./i3.nix
       ./ollama.nix
-      ./minecraft-server.nix
+      
+      # 2027 OVERHAUL
+      ./hardware-configuration.nix
+      ../../modules/roles/base.nix
     ];
 
   # host-specific services
@@ -45,8 +45,6 @@
   home-manager.sharedModules = [ {
       home.packages = with pkgs; [
         qdirstat
-        neovim
-        # nitrogen # depreciated
         prismlauncher
         space-cadet-pinball
       ];

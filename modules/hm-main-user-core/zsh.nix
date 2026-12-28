@@ -44,10 +44,12 @@
       PROMPT=''\'''${uath} %F{blue}%B%1~%b%f ''${vcs_info_msg_0_} %F{green}%B➜%b%f '
       '';
   };
+
   programs.zoxide = {
     enable = true;
     enableZshIntegration = true;
     options = ["--cmd cd"];
   };
+
 }
 

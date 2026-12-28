@@ -7,9 +7,9 @@
     ./btop.nix
     ./firefox.nix
     ./gh-cli.nix
-    ./git.nix
+    # ./git.nix
     ./tmux.nix
-    ./zsh.nix
+    # ./zsh.nix
   ];
 
   home.packages = with pkgs; [
