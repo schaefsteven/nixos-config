@@ -9,7 +9,7 @@
     [ 
       inputs.home-manager.nixosModules.default
       inputs.sops-nix.nixosModules.sops
-      ../../modules/nas-mounts.nix
+      # ../../modules/nas-mounts.nix
       ../../modules/nixos-core
       ../../modules/nixos-gaming
       ../../modules/sops.nix
@@ -22,6 +22,10 @@
       # 2027 OVERHAUL
       ./hardware-configuration.nix
       ../../modules/roles/base.nix
+      ../../modules/roles/dev.nix
+      ../../modules/roles/workstation.nix
+      ../../modules/features/motu-cuemix.nix
+      ../../modules/features/minecraft-client.nix
     ];
 
   # host-specific services
@@ -33,6 +37,8 @@
   # mouse cursor pointer speed for vertical mouse
   services.libinput.mouse.accelSpeed = "-1";
 
+  services.dunst.enable = true;
+
   networking.firewall.allowedTCPPorts = [ 
     8668 # Verge3D
   ];
@@ -42,25 +48,8 @@
     self.packages.${pkgs.system}.big-launcher
   ];
 
-  home-manager.sharedModules = [ {
-      home.packages = with pkgs; [
-        qdirstat
-        prismlauncher
-        space-cadet-pinball
-      ];
-    }
-  ];
-
   home-manager.users.usr = {
     home.stateVersion = "24.05"; # Should not change after install
-
-    imports = [
-      ../../modules/hm-main-user-core
-      ../../modules/hm-main-user-workstation
-      ../../modules/hm-main-user-dev
-      ../../modules/rofi.nix
-      ./cuemix-desktop-entry.nix
-    ];
   };
 
 

@@ -4,6 +4,10 @@
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
+  environment.systemPackages = with pkgs; [
+    fastfetch
+  ];
+
   home-manager.sharedModules = [
     {
       programs.zsh = {

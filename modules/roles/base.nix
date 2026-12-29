@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }: 
 
 {
   imports = 
@@ -11,6 +11,28 @@
       ../features/zsh.nix
       ../features/sudo.nix
       ../features/neovim.nix
-      # ../features/cli-tools.nix
+      ../features/networking.nix
+      ../features/bashmount.nix
     ];
+
+  environment.systemPackages = with pkgs; [
+    cifs-utils # for mounting NAS, etc
+    cowsay
+    dig
+    fastfetch
+    inxi
+    jq
+    lolcat
+    nmap
+    pciutils
+    playerctl
+    python3
+    python312Packages.pip
+    ranger
+    sops
+    tldr
+    tree
+    unzip
+    usbutils # lsusb
+  ];
 }
