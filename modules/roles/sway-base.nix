@@ -1,0 +1,8 @@
+{ ... }:
+
+{ 
+  imports = 
+    [
+      ../features/sway.nix
+    ];
+}

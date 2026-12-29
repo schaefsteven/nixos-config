@@ -8,18 +8,18 @@
   imports =
     [ 
       inputs.home-manager.nixosModules.default
-      ./i3.nix
+      # ./i3.nix
       
       # 2027 OVERHAUL
       ./hardware-configuration.nix
       ../../modules/roles/base.nix
       ../../modules/roles/dev.nix
       ../../modules/roles/workstation.nix
+      ../../modules/roles/sway-base.nix
       ../../modules/features/motu-cuemix.nix
       ../../modules/features/minecraft-client.nix
       ../../modules/features/steam.nix
     ];
-
 
   services.openssh.enable = true;
   virtualisation.docker.enable = true;
@@ -36,36 +36,6 @@
 
   home-manager.users.usr = {
     home.stateVersion = "24.05"; # Should not change after install
-  };
-
-
-  services.xserver = {
-    videoDrivers = [ "amdgpu" ];
-    displayManager = {
-      # removed ${pkgs.nitrogen}/bin/nitrogen --restore from setupCommands - nitrogen is depreciated.
-      setupCommands = ''
-        LEFT='HDMI-A-1'
-        CENTER='DisplayPort-0'
-        RIGHT='HDMI-A-0'
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $CENTER --mode '3840x2160' --dpi 120 --scale 1 --primary
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $LEFT --rotate right --scale 1.25 --left-of $CENTER
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $RIGHT --scale 1.25 --right-of $CENTER
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $LEFT --pos 0x0
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $CENTER --pos 1350x0
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $RIGHT --pos 5190x0
-      '';
-    };
-  };
-
-  # game drive
-  boot.supportedFilesystems = ["ntfs"];
-  fileSystems."/mnt/g" = {
-    device = "/dev/disk/by-uuid/6692F0CE92F0A3A9";
-    fsType = "ntfs";
-    options = [
-      "uid=${toString config.users.users.usr.uid}"
-      "gid=${toString config.users.groups.users.gid}"
-    ];
   };
 
   # bootloader
@@ -93,5 +63,37 @@
       timeoutStyle = "menu";
     };
   };
+
+  # game drive
+  boot.supportedFilesystems = ["ntfs"];
+  fileSystems."/mnt/g" = {
+    device = "/dev/disk/by-uuid/6692F0CE92F0A3A9";
+    fsType = "ntfs";
+    options = [
+      "uid=${toString config.users.users.usr.uid}"
+      "gid=${toString config.users.groups.users.gid}"
+    ];
+  };
+
+
+  /*
+  services.xserver = {
+    videoDrivers = [ "amdgpu" ];
+    displayManager = {
+      # removed ${pkgs.nitrogen}/bin/nitrogen --restore from setupCommands - nitrogen is depreciated.
+      setupCommands = ''
+        LEFT='HDMI-A-1'
+        CENTER='DisplayPort-0'
+        RIGHT='HDMI-A-0'
+        ${pkgs.xorg.xrandr}/bin/xrandr --output $CENTER --mode '3840x2160' --dpi 120 --scale 1 --primary
+        ${pkgs.xorg.xrandr}/bin/xrandr --output $LEFT --rotate right --scale 1.25 --left-of $CENTER
+        ${pkgs.xorg.xrandr}/bin/xrandr --output $RIGHT --scale 1.25 --right-of $CENTER
+        ${pkgs.xorg.xrandr}/bin/xrandr --output $LEFT --pos 0x0
+        ${pkgs.xorg.xrandr}/bin/xrandr --output $CENTER --pos 1350x0
+        ${pkgs.xorg.xrandr}/bin/xrandr --output $RIGHT --pos 5190x0
+      '';
+    };
+  };
+  */
 
 }
