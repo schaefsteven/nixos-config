@@ -20,21 +20,14 @@
       ../../modules/features/steam.nix
     ];
 
-  fonts.packages = [ pkgs.google-fonts ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
-  virtualisation.docker.enable = true;
 
-  programs.xfconf.enable = true; # need this for thunar preferences to work
-
-  # host-specific services
   services.openssh.enable = true;
-
+  virtualisation.docker.enable = true;
   # unified remote server
   services.urserver.enable = true;
 
   # mouse cursor pointer speed for vertical mouse
   services.libinput.mouse.accelSpeed = "-1";
-
-  services.dunst.enable = true;
 
   # big-launcher (for testing)
   environment.systemPackages = with pkgs; [
@@ -99,17 +92,6 @@
       fontSize = 48;
       timeoutStyle = "menu";
     };
-  };
-
-  # sound
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # jack.enable = true;
-    # wireplumber.enable = true;
   };
 
 }

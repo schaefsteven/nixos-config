@@ -8,13 +8,17 @@
       ../features/alacritty.nix
       ../features/btop.nix
       ../features/classic-games.nix
+      ../features/dunst.nix
       ../features/firefox.nix
+      ../features/fonts.nix
       ../features/gh-cli.nix
       ../features/nas-mount.nix
       ../features/obs.nix
       ../features/printing.nix
       ../features/rofi.nix
+      ../features/sound.nix
       ../features/stylix.nix
+      ../features/thunar.nix
       ../features/tmux.nix
     ];
 
@@ -39,7 +43,6 @@
     spotify
     ungoogled-chromium
     vlc
-    xfce.thunar
     zoom-us
 
     # desktop utilities
