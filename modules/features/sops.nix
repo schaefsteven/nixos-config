@@ -1,8 +1,13 @@
-{ config, pkgs, lib, ... }:
+{ inputs, ... }: 
 
 {
+  imports =
+    [
+      inputs.sops-nix.nixosModules.sops
+    ];
+
   sops = {
-    defaultSopsFile = ../secrets/secrets.yaml;
+    defaultSopsFile = ../../secrets/secrets.yaml;
     defaultSopsFormat = "yaml";
     age.keyFile = "/home/usr/.config/sops/age/keys.txt";
     secrets = {

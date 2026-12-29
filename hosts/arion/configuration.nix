@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, self, ... }:
+{ lib, config, pkgs, inputs, self, ... }:
 
 {
   networking.hostName = "arion";
@@ -8,16 +8,7 @@
   imports =
     [ 
       inputs.home-manager.nixosModules.default
-      inputs.sops-nix.nixosModules.sops
-      # ../../modules/nas-mounts.nix
-      ../../modules/nixos-core
-      ../../modules/nixos-gaming
-      ../../modules/sops.nix
-      ../../modules/stylix.nix
-      ../../modules/teamviewer.nix
-      ../../modules/obs.nix
       ./i3.nix
-      ./ollama.nix
       
       # 2027 OVERHAUL
       ./hardware-configuration.nix
@@ -26,7 +17,13 @@
       ../../modules/roles/workstation.nix
       ../../modules/features/motu-cuemix.nix
       ../../modules/features/minecraft-client.nix
+      ../../modules/features/steam.nix
     ];
+
+  fonts.packages = [ pkgs.google-fonts ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+  virtualisation.docker.enable = true;
+
+  programs.xfconf.enable = true; # need this for thunar preferences to work
 
   # host-specific services
   services.openssh.enable = true;
@@ -38,10 +35,6 @@
   services.libinput.mouse.accelSpeed = "-1";
 
   services.dunst.enable = true;
-
-  networking.firewall.allowedTCPPorts = [ 
-    8668 # Verge3D
-  ];
 
   # big-launcher (for testing)
   environment.systemPackages = with pkgs; [

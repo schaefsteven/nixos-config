@@ -5,16 +5,17 @@
 {
   imports = 
     [
-      ../features/obs.nix
-      ../features/printing.nix
-      ../features/nas-mount.nix
       ../features/alacritty.nix
       ../features/btop.nix
+      ../features/classic-games.nix
       ../features/firefox.nix
       ../features/gh-cli.nix
-      ../features/tmux.nix
+      ../features/nas-mount.nix
+      ../features/obs.nix
+      ../features/printing.nix
       ../features/rofi.nix
-      ../features/classic-games.nix
+      ../features/stylix.nix
+      ../features/tmux.nix
     ];
 
   environment.systemPackages = with pkgs; [

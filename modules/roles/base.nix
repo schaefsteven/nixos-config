@@ -13,6 +13,8 @@
       ../features/neovim.nix
       ../features/networking.nix
       ../features/bashmount.nix
+      ../features/udisks2.nix
+      ../features/flatpak.nix
     ];
 
   environment.systemPackages = with pkgs; [

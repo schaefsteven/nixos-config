@@ -5,9 +5,16 @@ let
   name = config.my.user.name;
 in
 {
+  sops.secrets."smb_credentials" = {};
+
   environment.systemPackages = with pkgs; [
     cifs-utils
   ];
+
+  imports =
+    [
+      ./sops.nix
+    ];
 
   # NAS mount
   fileSystems."/mnt/n" = {
@@ -19,7 +26,7 @@ in
       "x-systemd.idle-timeout=60"
       "x-systemd.device-timeout=5s"
       "x-systemd.mount-timeout=5s"
-      "cred=/run/secrets/smb_credentials"
+      "cred=${config.sops.secrets.smb_credentials.path}"
       "uid=${toString config.users.users.${name}.uid}"
       "gid=${toString config.users.groups.users.gid}"
     ];
@@ -34,7 +41,7 @@ in
       "x-systemd.idle-timeout=60"
       "x-systemd.device-timeout=5s"
       "x-systemd.mount-timeout=5s"
-      "cred=/run/secrets/smb_credentials"
+      "cred=${config.sops.secrets.smb_credentials.path}"
       "uid=${toString config.users.users.${name}.uid}"
       "gid=${toString config.users.groups.users.gid}"
     ];
