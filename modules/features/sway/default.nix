@@ -1,6 +1,12 @@
 { ... }:
 
 {
+  imports = 
+    [
+      ./keybindings.nix
+      ./workspaces.nix
+    ];
+
   programs.sway.enable = true;
 
   home-manager.sharedModules = [

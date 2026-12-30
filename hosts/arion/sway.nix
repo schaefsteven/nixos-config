@@ -1,0 +1,63 @@
+{ lib, ... }:
+
+let
+  monLeft = "HDMI-A-2";
+  monCenter = "DP-1";
+  monRight = "HDMI-A-1";
+  wsAssignments = {
+    "7: Q" = "${monLeft}";
+    "8: W" = "${monLeft}";
+    "9: E" = "${monLeft}";
+    "10: R" = "${monLeft}";
+    "11: T" = "${monLeft}";
+
+    "1: Main" = "${monCenter}";
+    "2: A" = "${monCenter}";
+    "3: S" = "${monCenter}";
+    "4: D" = "${monCenter}";
+    "5: F" = "${monCenter}";
+    "6: G" = "${monCenter}";
+
+    "12: Y" = "${monRight}";
+    "13: U" = "${monRight}";
+    "14: I" = "${monRight}";
+    "15: O" = "${monRight}";
+    "16: P" = "${monRight}";
+  };
+  assignmentsFor = ws: output: {
+    workspace = "${ws}";
+    output = "${output}";
+  };
+in
+{
+  home-manager.sharedModules = [
+    {
+      wayland.windowManager.sway.config = {
+        output = {
+          "${monLeft}" = {
+            # Left
+            scale = "1";
+            position = "0 0";
+            mode = "1920x1080@60Hz";
+            transform = "90";
+          };
+          "${monCenter}" = {
+            # Center
+            scale = "1.25";
+            position = "1080 0";
+            mode = "3840x2160@60Hz";
+          };
+          "${monRight}" = {
+            # Right
+            scale = "1";
+            position = "4152 0";
+            mode = "1920x1080@60Hz";
+          };
+        };
+
+        workspaceOutputAssign = 
+          lib.mapAttrsToList assignmentsFor wsAssignments;
+      };
+    }
+  ];
+}

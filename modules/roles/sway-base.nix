@@ -3,6 +3,6 @@
 { 
   imports = 
     [
-      ../features/sway.nix
+      ../features/sway
     ];
 }

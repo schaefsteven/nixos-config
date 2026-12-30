@@ -12,6 +12,7 @@
       
       # 2027 OVERHAUL
       ./hardware-configuration.nix
+      ./sway.nix
       ../../modules/roles/base.nix
       ../../modules/roles/dev.nix
       ../../modules/roles/workstation.nix
