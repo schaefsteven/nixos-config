@@ -1,24 +1,76 @@
-{ ... }:
+{ lib, pkgs, ... }:
 
 {
-  imports = 
+  imports =
     [
       ./keybindings.nix
       ./workspaces.nix
+      ./appearance.nix
+      ./waybar.nix
     ];
 
-  programs.sway.enable = true;
+  options.my.sway.primaryOutput = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = ''
+      Output that gets the full status bar and tray. Other outputs only show
+      workspaces and the hostname. If null, every output gets the full bar.
+    '';
+  };
 
-  home-manager.sharedModules = [
-    {
-      wayland.windowManager.sway = {
-        enable = true;
-        package = null;
-        config = {
-          modifier = "Mod4";
-          terminal = "alacritty";
+  config = {
+    programs.sway = {
+      enable = true;
+      wrapperFeatures.gtk = true;
+    };
+
+    # Run Electron and Chromium apps natively on Wayland (sharp on scaled outputs)
+    environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+    environment.systemPackages = with pkgs; [
+      grim          # screenshot
+      slurp         # region select
+      swappy        # screenshot annotate / copy / save
+      wl-clipboard  # wl-copy and wl-paste
+      wtype         # lets rofimoji type
+    ];
+
+    home-manager.sharedModules = [
+      {
+        wayland.windowManager.sway = {
+          enable = true;
+          package = null; # installed by programs.sway above
+          config = {
+            modifier = "Mod4";
+            terminal = "alacritty";
+
+            focus = {
+              followMouse = false;
+              mouseWarping = false;
+              wrapping = "yes";
+            };
+            workspaceAutoBackAndForth = false;
+
+            # Same as the old libinput settings, applied to all mice
+            input."type:pointer" = {
+              natural_scroll = "enabled";
+              pointer_accel = "-1";
+            };
+
+            window.commands = [
+              # force border on windows that override them
+              { criteria = { all = true; }; command = "border pixel 3"; }
+            ];
+
+            # app_id matches native Wayland windows, class matches XWayland
+            floating.criteria = [
+              { app_id = "zoom"; title = "zoom"; }
+              { class = "zoom"; title = "zoom"; }
+              { title = "ss-keymap-overlay"; }
+            ];
+          };
         };
-      };
-    }
-  ];
+      }
+    ];
+  };
 }

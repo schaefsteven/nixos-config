@@ -13,7 +13,6 @@
         enable = true;
         plugins = [ pkgs.rofimoji pkgs.rofi-calc ];
         extraConfig = {
-          m = "primary";
           combi-modi = "drun,emoji:rofimoji";
           combi-display-format = "{mode}: {text}";
           scroll-method = 1;
