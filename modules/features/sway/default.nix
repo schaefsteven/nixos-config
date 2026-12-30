@@ -37,6 +37,13 @@
 
     home-manager.sharedModules = [
       {
+        # auto-reload sway when we rebuild the nixos config
+        xdg.configFile."sway/config".onChange = ''
+          for sock in /run/user/$(id -u)/sway-ipc.*.sock; do
+            [ -S "$sock" ] && ${pkgs.sway}/bin/swaymsg -s "$sock" reload || true
+          done
+        '';
+
         wayland.windowManager.sway = {
           enable = true;
           package = null; # installed by programs.sway above
@@ -50,12 +57,6 @@
               wrapping = "yes";
             };
             workspaceAutoBackAndForth = false;
-
-            # Same as the old libinput settings, applied to all mice
-            input."type:pointer" = {
-              natural_scroll = "enabled";
-              pointer_accel = "-1";
-            };
 
             window.commands = [
               # force border on windows that override them

@@ -4,8 +4,6 @@ let
   monLeft = "HDMI-A-2";
   monCenter = "DP-1";
   monRight = "HDMI-A-1";
-  # e.g. [ "1133:49948:Logitech_USB_Keyboard" ]
-  remappedKeyboards = [ ];
   wsAssignments = {
     "7: Q" = "${monLeft}";
     "8: W" = "${monLeft}";
@@ -34,14 +32,6 @@ in
 {
   my.sway.primaryOutput = monCenter;
 
-  # Kensington SlimBlade Pro: swap the middle and back buttons (sway can't remap
-  # mouse buttons, so this is done in udev)
-  services.udev.extraHwdb = ''
-    evdev:name:Kensington SlimBlade Pro Trackball(Wired)*
-     KEYBOARD_KEY_90003=btn_side
-     KEYBOARD_KEY_90004=btn_middle
-  '';
-
   home-manager.sharedModules = [
     ({ config, ... }:
     let
@@ -51,12 +41,6 @@ in
       programs.rofi.extraConfig.m = monCenter;
 
       wayland.windowManager.sway.config = {
-        # Non-QMK keyboards: Ctrl on Caps, both Shifts for Caps Lock, swap
-        # Alt and Win. Add identifiers from `swaymsg -t get_inputs`.
-        input = lib.genAttrs remappedKeyboards (_: {
-          xkb_options = "ctrl:nocaps,shift:both_capslock,altwin:swap_alt_win";
-        });
-
         keybindings = {
           # move workspaces between monitors
           "${mod}+Control+space" = "move workspace to output ${monCenter}";

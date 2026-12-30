@@ -26,9 +26,6 @@
   # unified remote server
   services.urserver.enable = true;
 
-  # mouse cursor pointer speed for vertical mouse
-  services.libinput.mouse.accelSpeed = "-1";
-
   # big-launcher (for testing)
   environment.systemPackages = with pkgs; [
     self.packages.${pkgs.system}.big-launcher

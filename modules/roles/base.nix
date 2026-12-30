@@ -15,6 +15,7 @@
       ../features/bashmount.nix
       ../features/udisks2.nix
       ../features/flatpak.nix
+      ../features/input-devices.nix
     ];
 
   environment.systemPackages = with pkgs; [
