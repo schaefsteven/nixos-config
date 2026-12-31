@@ -17,6 +17,7 @@
       ../features/printing.nix
       ../features/rofi.nix
       ../features/sound.nix
+      ../features/ssh.nix
       ../features/stylix.nix
       ../features/thunar.nix
       ../features/tmux.nix

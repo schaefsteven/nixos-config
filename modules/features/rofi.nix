@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   home-manager.sharedModules = [
@@ -12,11 +12,11 @@
       programs.rofi = {
         enable = true;
         plugins = [ pkgs.rofimoji pkgs.rofi-calc ];
-        extraConfig = {
+        settings = {
           combi-modi = "drun,emoji:rofimoji";
           combi-display-format = "{mode}: {text}";
           scroll-method = 1;
-          font = "mono 20";
+          font = lib.mkForce "mono 20";
           modi = "combi,calc,emoji:rofimoji,power:rofi-power-menu";
           display-combi = "🚀: ";
           display-calc = "🧮: ";

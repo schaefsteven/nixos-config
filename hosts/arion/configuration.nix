@@ -1,82 +1,35 @@
-{ lib, config, pkgs, inputs, self, ... }:
+{ config, pkgs, self, ... }:
 
 {
   networking.hostName = "arion";
 
-  system.stateVersion = "23.11"; # Should not change after install
+  # Should not change after install
+  system.stateVersion = "23.11";
+  home-manager.users.${config.my.user.name}.home.stateVersion = "24.05";
 
   imports =
     [ 
-      inputs.home-manager.nixosModules.default
-
-      # 2027 OVERHAUL
       ./hardware-configuration.nix
+      ./additional-hardware.nix
+      ./bootloader.nix
       ./sway.nix
+
+      # Roles
       ../../modules/roles/base.nix
       ../../modules/roles/dev.nix
       ../../modules/roles/workstation.nix
-      ../../modules/roles/sway-base.nix
-      ../../modules/features/motu-cuemix.nix
-      ../../modules/features/minecraft-client.nix
-      ../../modules/features/steam.nix
-    ];
 
-  services.openssh.enable = true;
-  virtualisation.docker.enable = true;
-  # unified remote server
-  services.urserver.enable = true;
+      # Features
+      ../../modules/features/minecraft-client.nix
+      ../../modules/features/motu-cuemix.nix
+      ../../modules/features/steam.nix
+      ../../modules/features/unified-remote.nix
+      ../../modules/features/docker.nix
+    ];
 
   # big-launcher (for testing)
   environment.systemPackages = with pkgs; [
-    self.packages.${pkgs.system}.big-launcher
+    self.packages.${pkgs.stdenv.hostPlatform.system}.big-launcher
   ];
-
-  home-manager.users.usr = {
-    home.stateVersion = "24.05"; # Should not change after install
-  };
-
-  # bootloader
-  boot.loader = {
-    efi.canTouchEfiVariables = true;
-    timeout = 20;
-    grub = {
-      # To re-generate Windows grub entry, disable the extraEntries and enable 
-      # useOSProber, then copy the windows menu entry from /boot/grub/grub.cfg 
-      # into extraEntries.
-      useOSProber = false;
-      extraEntries = ''
-        menuentry 'Windows Boot Manager (on /dev/nvme0n1p1)' --class windows --class os $menuentry_id_option 'osprober-efi-94DD-ADB6' {
-          insmod part_gpt
-          insmod fat
-          search --no-floppy --fs-uuid --set=root 94DD-ADB6
-          chainloader /EFI/Microsoft/Boot/bootmgfw.efi
-        }
-        '';
-      enable = true;
-      efiSupport = true;
-      device = "nodev";
-      gfxmodeEfi = "2560x1440";
-      fontSize = 48;
-      timeoutStyle = "menu";
-    };
-  };
-
-  # game drive
-  boot.supportedFilesystems = ["ntfs"];
-  fileSystems."/mnt/g" = {
-    device = "/dev/disk/by-uuid/6692F0CE92F0A3A9";
-    fsType = "ntfs";
-    options = [
-      "uid=${toString config.users.users.usr.uid}"
-      "gid=${toString config.users.groups.users.gid}"
-    ];
-  };
-
-
-  /*
-  services.xserver = {
-    videoDrivers = [ "amdgpu" ];
-  };
-  */
 
 }

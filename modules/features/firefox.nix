@@ -12,9 +12,12 @@ lock-true = {
 in
 {
   home-manager.sharedModules = [
+  ({ config, ... }:
   {
     programs.firefox = {
       enable = true;
+
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
 
       /* ---- POLICIES ---- */
       # Check about:policies#documentation for options.
@@ -33,6 +36,12 @@ in
         # "force_installed" and "normal_installed".
         ExtensionSettings = {
           # "*".installation_mode = "blocked"; # blocks all addons except the ones specified below
+          # vimium-c
+          "vimium-c@gdh1995.cn" = {
+            install_url =  "https://addons.mozilla.org/firefox/downloads/latest/vimium-c/latest.xpi";
+            installation_mode = "normal_installed";
+            default_area = "menubar";
+          };
           # ublock origin
           "uBlock0@raymondhill.net" = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
@@ -50,12 +59,6 @@ in
             install_url =  "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi";
             installation_mode = "normal_installed";
             default_area = "navbar";
-          };
-          # vimium-c
-          "vimium-c@gdh1995.cn" = {
-            install_url =  "https://addons.mozilla.org/firefox/downloads/latest/vimium-c/latest.xpi";
-            installation_mode = "normal_installed";
-            default_area = "menubar";
           };
           # auto-fullscreen
           "{809d8a54-1e2d-4fbb-81b4-36ff597b225f}" = {
@@ -77,6 +80,6 @@ in
         };
       };
     };
-  }
+  })
   ];
 }

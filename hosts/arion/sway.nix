@@ -30,6 +30,11 @@ let
   };
 in
 {
+  imports = 
+    [
+      ../../modules/features/sway
+    ];
+
   my.sway = {
     primaryOutput = monCenter;
     idle.blankAfter = 300;
@@ -41,7 +46,7 @@ in
       mod = config.wayland.windowManager.sway.config.modifier;
     in
     {
-      programs.rofi.extraConfig.m = monCenter;
+      programs.rofi.settings.m = monCenter;
 
       wayland.windowManager.sway.config = {
         keybindings = {

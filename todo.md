@@ -1,12 +1,15 @@
-- screen timeout / suspend
+- screenshots
 - pointer(s)
+- split workstation role into DE and workstation
 - desktop bg
 - brahe
-- why does blender start not scaled correctly? 
 
+- deal with font situation
 - display manager?
 - deal with all warnings
-- screenshots
+- keymap image overlay
+- launch app on workspace that was focused when command was run
+- why does blender start not scaled correctly? 
 
 - figure out hugo devshell
 - naron
