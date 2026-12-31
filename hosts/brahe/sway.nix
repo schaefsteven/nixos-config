@@ -17,6 +17,11 @@
         output."eDP-1" = {
           scale = "1.5";
         };
+
+        startup = [
+          { command = "swaymsg 'workspace 1: Main'"; }
+        ];
+
       };
     }
   ];
