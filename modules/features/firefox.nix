@@ -40,7 +40,7 @@ in
           "vimium-c@gdh1995.cn" = {
             install_url =  "https://addons.mozilla.org/firefox/downloads/latest/vimium-c/latest.xpi";
             installation_mode = "normal_installed";
-            default_area = "menubar";
+            default_area = "menupanel";
           };
           # ublock origin
           "uBlock0@raymondhill.net" = {
@@ -64,7 +64,7 @@ in
           "{809d8a54-1e2d-4fbb-81b4-36ff597b225f}" = {
             install_url =  "https://addons.mozilla.org/firefox/downloads/latest/i-auto-fullscreen/latest.xpi";
             installation_mode = "normal_installed";
-            default_area = "menubar";
+            default_area = "menupanel";
           };
         };
 
@@ -72,11 +72,10 @@ in
         # Check about:config for options.
         Preferences = { 
           "browser.sessionstore.resume_from_crash" = false; # don't auto-restore after a crash
-            "extensions.pocket.enabled" = lock-false; # Disables Pocket
-            "browser.theme.content-theme" = 0; # Dark Mode
-            "browser.theme.toolbar-theme" = 0; # Dark Mode
-            "toolkit.legacyUserProfileCustomizations.stylesheets" = lock-true; # Enable userChrome.css
-            # "signon.rememberSignons" = lock-false; # Autofill
+          "extensions.pocket.enabled" = lock-false; # Disables Pocket
+          "browser.theme.content-theme" = 0; # Dark Mode
+          "browser.theme.toolbar-theme" = 0; # Dark Mode
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = lock-true; # Enable userChrome.css
         };
       };
     };
