@@ -31,7 +31,7 @@
           # plugins = ["git-prompt"];
         };
         initContent = ''
-          fastfetch
+          fastfetch --disable-linewrap
           echo
           spaces="                                               "
           date +"''${spaces}%A, %B %d : %Y/%m/%d"
