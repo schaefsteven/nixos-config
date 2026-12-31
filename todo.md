@@ -1,8 +1,8 @@
+- fastfetch wrapping
 - screenshots
 - pointer(s)
 - split workstation role into DE and workstation
 - desktop bg
-- brahe
 
 - deal with font situation
 - display manager?
