@@ -3,10 +3,11 @@
 {
   imports =
     [
-      ./keybindings.nix
-      ./workspaces.nix
       ./appearance.nix
+      ./idle.nix
+      ./keybindings.nix
       ./waybar.nix
+      ./workspaces.nix
     ];
 
   options.my.sway.primaryOutput = lib.mkOption {

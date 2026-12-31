@@ -1,6 +1,3 @@
-- trackball buttons
-- check rest of keyd config
-    - get rid of xkb?
 - screen timeout / suspend
 - pointer(s)
 - desktop bg

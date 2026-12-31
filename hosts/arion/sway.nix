@@ -30,7 +30,10 @@ let
   };
 in
 {
-  my.sway.primaryOutput = monCenter;
+  my.sway = {
+    primaryOutput = monCenter;
+    idle.blankAfter = 300;
+  };
 
   home-manager.sharedModules = [
     ({ config, ... }:
