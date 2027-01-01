@@ -1,10 +1,10 @@
 { pkgs, lib, ... }:
 
+# Get focused output name
+# swaymsg -t get_outputs | jq '.[] | select(.focused) | .name'
+
 let
-  screenshot = pkgs.writeShellScript "screenshot-region" ''
-    region=$(${pkgs.slurp}/bin/slurp) || exit 0
-    ${pkgs.grim}/bin/grim -g "$region" - | ${pkgs.ksnip}/bin/ksnip -
-  '';
+  screenshot = import ./screenshot.nix { inherit pkgs; };
 
   # The files in scripts/, built with their dependencies (and shellchecked)
   script = name: runtimeInputs: pkgs.writeShellApplication {
@@ -84,6 +84,9 @@ in
 
             # Screenshot
             "Print" = "exec ${screenshot}";
+            "Shift+Print" = "exec ${screenshot} --edit";
+            "Ctrl+Print" = "exec ${screenshot} --focused-output";
+            "Ctrl+Shift+Print" = "exec ${screenshot} --focused-output --edit";
 
             # Keymap overlay, shown while held
             "--no-repeat ${mod}+Escape" = "exec ${showKeymap}";
