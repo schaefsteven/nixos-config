@@ -1,10 +1,6 @@
 { config, pkgs, ... }:
 
 let
-lock-false = {
-  Value = false;
-  Status = "locked";
-};
 lock-true = {
   Value = true;
   Status = "locked";
@@ -17,18 +13,27 @@ in
     programs.firefox = {
       enable = true;
 
+      # Preferences set here keep their type, unlike the policy ones below
+      package = pkgs.firefox.override {
+        extraPrefs = ''
+          lockPref("full-screen-api.ignore-widgets", true);
+          pref("ui.prefersReducedMotion", 1);
+          pref("browser.uidensity", 1); // compact window density
+        '';
+      };
+
       configPath = "${config.xdg.configHome}/mozilla/firefox";
 
       /* ---- POLICIES ---- */
       # Check about:policies#documentation for options.
       policies = {
-        DisablePocket = true;
         OfferToSaveLogins = false;
         OverrideFirstRunPage = "";
         OverridePostUpdatePage = "";
         Homepage = { URL = "https://yooper.cc"; StartPage = "homepage"; };
         NewTabPage = false;
         PromptForDownloadLocation = true;
+        SearchEngines.Default = "DuckDuckGo";
 
         /* ---- EXTENSIONS ---- */
         # Check about:support for extension/add-on ID strings.
@@ -72,7 +77,6 @@ in
         # Check about:config for options.
         Preferences = { 
           "browser.sessionstore.resume_from_crash" = false; # don't auto-restore after a crash
-          "extensions.pocket.enabled" = lock-false; # Disables Pocket
           "browser.theme.content-theme" = 0; # Dark Mode
           "browser.theme.toolbar-theme" = 0; # Dark Mode
           "toolkit.legacyUserProfileCustomizations.stylesheets" = lock-true; # Enable userChrome.css

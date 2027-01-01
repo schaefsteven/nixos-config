@@ -25,13 +25,15 @@
       wrapperFeatures.gtk = true;
     };
 
+    # used by waybar and the window titles
+    fonts.packages = [ pkgs.nerd-fonts.hack ];
+
     # Run Electron and Chromium apps natively on Wayland (sharp on scaled outputs)
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     environment.systemPackages = with pkgs; [
       grim          # screenshot
       slurp         # region select
-      swappy        # screenshot annotate / copy / save
       wl-clipboard  # wl-copy and wl-paste
       wtype         # lets rofimoji type
     ];

@@ -1,5 +1,8 @@
 { config, pkgs, lib, ... }:
 
+let
+  primary = config.my.sway.primaryOutput;
+in
 {
   home-manager.sharedModules = [
     ({ config, ...}: {
@@ -16,6 +19,7 @@
           combi-modi = "drun,emoji:rofimoji";
           combi-display-format = "{mode}: {text}";
           scroll-method = 1;
+          m = lib.mkIf (primary != null) primary;
           font = lib.mkForce "mono 20";
           modi = "combi,calc,emoji:rofimoji,power:rofi-power-menu";
           display-combi = "🚀: ";

@@ -1,10 +1,19 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   screenshot = pkgs.writeShellScript "screenshot-region" ''
     region=$(${pkgs.slurp}/bin/slurp) || exit 0
-    ${pkgs.grim}/bin/grim -g "$region" - | ${pkgs.swappy}/bin/swappy -f -
+    ${pkgs.grim}/bin/grim -g "$region" - | ${pkgs.ksnip}/bin/ksnip -
   '';
+
+  # The files in scripts/, built with their dependencies (and shellchecked)
+  script = name: runtimeInputs: pkgs.writeShellApplication {
+    inherit name runtimeInputs;
+    text = builtins.readFile (../../../scripts + "/${name}");
+  };
+  volNotif = script "vol-notif" (with pkgs; [ pulseaudio dunst gawk gnugrep findutils ]);
+  volChange = script "vol-change" (with pkgs; [ pulseaudio gawk gnugrep volNotif ]);
+  briChange = script "bri-change" (with pkgs; [ brightnessctl dunst gawk ]);
 
   # XWayland window, so the title rule in default.nix can float it
   showKeymap = pkgs.writeShellScript "keymap-show" ''
@@ -88,12 +97,12 @@ in
             "XF86AudioPlay" = "exec playerctl play-pause";
             "XF86AudioNext" = "exec playerctl next";
             "XF86AudioPrev" = "exec playerctl previous";
-            "XF86AudioRaiseVolume" = "exec ~/.nix/scripts/vol-change +3";
-            "XF86AudioLowerVolume" = "exec ~/.nix/scripts/vol-change -3";
-            "XF86AudioMute" = "exec pactl set-sink-mute @DEFAULT_SINK@ toggle && ~/.nix/scripts/vol-notif";
+            "XF86AudioRaiseVolume" = "exec ${lib.getExe volChange} +3";
+            "XF86AudioLowerVolume" = "exec ${lib.getExe volChange} -3";
+            "XF86AudioMute" = "exec ${pkgs.pulseaudio}/bin/pactl set-sink-mute @DEFAULT_SINK@ toggle && ${lib.getExe volNotif}";
             "XF86AudioMicMute" = "exec pactl set-source-mute @DEFAULT_SOURCE@ toggle";
-            "XF86MonBrightnessUp" = "exec ~/.nix/scripts/bri-change 5%+";
-            "XF86MonBrightnessDown" = "exec ~/.nix/scripts/bri-change 5%-";
+            "XF86MonBrightnessUp" = "exec ${lib.getExe briChange} 5%+";
+            "XF86MonBrightnessDown" = "exec ${lib.getExe briChange} 5%-";
           };
 
           modes.resize = {

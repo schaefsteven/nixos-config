@@ -1,8 +1,6 @@
-#!/usr/bin/env bash
-
 muted=$(pactl get-sink-mute @DEFAULT_SINK@)
 
-if echo "$muted" | grep -q "yes"; then
+if grep -q "yes" <<< "$muted"; then
   dunstify "Muted" -t 500 -r 5000
 else
   pactl get-sink-volume @DEFAULT_SINK@ | 

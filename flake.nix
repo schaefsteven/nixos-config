@@ -8,7 +8,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    stylix.url = "github:danth/stylix";
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -26,29 +29,21 @@
     packages.${system} = {
       big-launcher = pkgs-big-launcher.callPackage ./derivations/big-launcher/big-launcher.nix {};
     };
-    nixosConfigurations.arion = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs self; };
-      modules = [
-        ./hosts/arion/configuration.nix
-        inputs.home-manager.nixosModules.default
-        inputs.stylix.nixosModules.stylix
-      ];
-    };
-    nixosConfigurations.brahe = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/brahe/configuration.nix
-        inputs.home-manager.nixosModules.default
-        inputs.stylix.nixosModules.stylix
-      ];
-    };
-    nixosConfigurations.naron = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs self; };
-      modules = [
-        ./hosts/naron/configuration.nix
-        inputs.home-manager.nixosModules.default
-        inputs.stylix.nixosModules.stylix
-      ];
-    };
+    nixosConfigurations =
+      let
+        mkHost = hostConfig: nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs self; };
+          modules = [
+            hostConfig
+            inputs.home-manager.nixosModules.default
+            inputs.stylix.nixosModules.stylix
+          ];
+        };
+      in
+      {
+        arion = mkHost ./hosts/arion/configuration.nix;
+        brahe = mkHost ./hosts/brahe/configuration.nix;
+        naron = mkHost ./hosts/naron/configuration.nix;
+      };
   };
 }

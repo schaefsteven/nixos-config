@@ -30,7 +30,6 @@
     pciutils
     playerctl
     python3
-    python314Packages.pip
     ranger
     sops
     tldr

@@ -1,16 +1,6 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    xdg-desktop-portal
-  ];
-
-  xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal ];
-    config.common.default = [ "gtk" ];
-  };
-
   services.flatpak.enable = true;
 
   systemd.services.flatpak-repo = {

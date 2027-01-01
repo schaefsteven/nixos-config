@@ -29,8 +29,6 @@
     ffmpeg
     pandoc
     texliveTeTeX
-    xclip
-    xdotool
 
     # desktop apps
     discord

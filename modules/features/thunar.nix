@@ -1,10 +1,7 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
-  environment.systemPackages = with pkgs; [
-    thunar
-  ];
-
-  programs.xfconf.enable = true; # need this for thunar preferences to work
-
+  programs.thunar.enable = true;
+  services.gvfs.enable = true; # trash and network locations
+  services.tumbler.enable = true; # image thumbnails
 }

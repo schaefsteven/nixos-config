@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 
 {
   home-manager.users.${config.my.user.name} = {
@@ -16,16 +16,13 @@
     {
       programs.git = {
         enable = true;
+        lfs.enable = true;
         settings = {
           init.defaultBranch = "main";
           pull.rebase = false;
           push.autoSetupRemote = true;
         };
       };
-
-      home.packages = with pkgs; [
-        git-lfs
-      ];
     }
   ];
 }

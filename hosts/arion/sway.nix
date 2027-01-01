@@ -46,8 +46,6 @@ in
       mod = config.wayland.windowManager.sway.config.modifier;
     in
     {
-      programs.rofi.settings.m = monCenter;
-
       wayland.windowManager.sway.config = {
         keybindings = {
           # move workspaces between monitors

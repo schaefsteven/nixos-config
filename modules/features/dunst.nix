@@ -1,5 +1,17 @@
-{ ... }:
+{ config, lib, ... }:
 
+let
+  primary = config.my.sway.primaryOutput;
+in
 {
-  services.dunst.enable = true;
+  home-manager.sharedModules = [
+    {
+      services.dunst = {
+        enable = true;
+        settings.global = lib.mkIf (primary != null) {
+          monitor = primary;
+        };
+      };
+    }
+  ];
 }

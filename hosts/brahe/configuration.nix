@@ -25,6 +25,13 @@
       ../../modules/features/minecraft-client.nix
     ];
 
+  services.fwupd.enable = true; # firmware updates
+  zramSwap.enable = true;
+  hardware.bluetooth.enable = true;
+
+  # TODO: add the nixos-hardware Framework module. Find the model with
+  # `cat /sys/class/dmi/id/product_name`
+
   environment.systemPackages = with pkgs; [
     framework-tool
   ];

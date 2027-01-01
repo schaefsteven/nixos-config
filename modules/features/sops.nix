@@ -1,4 +1,4 @@
-{ inputs, ... }: 
+{ config, inputs, ... }:
 
 {
   imports =
@@ -9,9 +9,6 @@
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
     defaultSopsFormat = "yaml";
-    age.keyFile = "/home/usr/.config/sops/age/keys.txt";
-    secrets = {
-      "smb_credentials" = {};
-    };
+    age.keyFile = "${config.users.users.${config.my.user.name}.home}/.config/sops/age/keys.txt";
   };
 }
