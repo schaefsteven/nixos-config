@@ -22,7 +22,7 @@ pkgs.writeShellScript "screenshot" ''
     freeze_pid=$!
     trap 'kill $freeze_pid 2>/dev/null || true' EXIT
     sleep 0.1
-    region=$(slurp) || exit 0
+    region=$(slurp -d) || exit 0
     target=(-g "$region")
   fi
 
