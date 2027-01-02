@@ -1,4 +1,3 @@
-- screenshots
 - pointer(s)
 - split workstation role into DE and workstation
 - wifi menu

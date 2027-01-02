@@ -61,6 +61,11 @@
             };
             workspaceAutoBackAndForth = false;
 
+            seat."*" = {
+              # hide mouse cursor after x milliseconds
+              hide_cursor = "3000";
+            };
+
             window.commands = [
               # force border on windows that override them
               { criteria = { all = true; }; command = "border pixel 3"; }
