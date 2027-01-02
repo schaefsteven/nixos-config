@@ -25,6 +25,7 @@
       ../../modules/features/steam.nix
       ../../modules/features/unified-remote.nix
       ../../modules/features/docker.nix
+      ../../modules/features/llama-cpp.nix
     ];
 
   # big-launcher (for testing)
